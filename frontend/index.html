@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V2X Blockchain Security System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">V2X</div>
+                <div>
+                    <h2>V2X SECURITY</h2>
+                    <p>BLOCKCHAIN NETWORK</p>
+                </div>
+            </div>
+
+            <div class="nav-label">MAIN MENU</div>
+            <a class="nav-item active" href="#dashboard">◈ Dashboard</a>
+            <a class="nav-item" href="#vehicles">▣ Vehicle Management</a>
+            <a class="nav-item" href="#events">◉ Security Events</a>
+            <a class="nav-item" href="#attack-simulation">⚠ Attack Simulation</a>
+
+            <div class="sidebar-bottom">
+                <div class="network-card">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Fabric Network</strong>
+                        <small id="network-status">Connecting...</small>
+                    </div>
+                </div>
+                <small class="version">V2X SECURITY SYSTEM · v1.0</small>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">AUTONOMOUS VEHICLE SECURITY</p>
+                    <h1>V2X Security Dashboard</h1>
+                    <p class="subtitle">Decentralized Identity & Message Security Verification</p>
+                </div>
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    <span id="top-status">Checking network</span>
+                </div>
+            </header>
+
+            <section id="dashboard">
+                <div class="section-heading">
+                    <div>
+                        <h2>System Overview</h2>
+                        <p>Hyperledger Fabric network monitoring</p>
+                    </div>
+                    <button class="secondary-btn" onclick="checkHealth()">↻ Refresh Status</button>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">◈</span>
+                        <p>BLOCKCHAIN NETWORK</p>
+                        <h3 id="network-value">Checking...</h3>
+                        <small>Hyperledger Fabric Gateway</small>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">▣</span>
+                        <p>CHANNEL</p>
+                        <h3>mychannel</h3>
+                        <small>V2X Chaincode: v2x</small>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">⌁</span>
+                        <p>IDENTITY MANAGEMENT</p>
+                        <h3>Enabled</h3>
+                        <small>Vehicle registration & status</small>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vehicles" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Vehicle Management</h2>
+                        <p>Query vehicle identity and blockchain status</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <label for="vehicle-id">VEHICLE ID</label>
+                    <div class="search-row">
+                        <input id="vehicle-id" placeholder="例如：CAR_RESTORE_001">
+                        <button onclick="queryVehicle()">Query Vehicle</button>
+                    </div>
+                    <div id="vehicle-result" class="result-box empty">
+                        Enter a Vehicle ID to retrieve its on-chain identity.
+                    </div>
+                </div>
+            </section>
+
+
+                <div class="section-heading action-heading">
+                    <div>
+                        <h2>Vehicle Operations</h2>
+                        <p>Register, update and restore vehicle identities on Fabric</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="panel action-panel">
+                        <h3>Register Vehicle</h3>
+                        <p class="action-description">Register a new vehicle identity on the blockchain.</p>
+                        <form id="register-vehicle-form" onsubmit="registerVehicle(event)">
+                            <label for="register-vehicle-id">VEHICLE ID</label>
+                            <input id="register-vehicle-id" required placeholder="例如：CAR_002">
+                            <label for="register-public-key">PUBLIC KEY</label>
+                            <input id="register-public-key" required placeholder="Vehicle public key">
+                            <button class="action-button" type="submit">Register Vehicle</button>
+                        </form>
+                        <div id="register-result" class="result-box empty">Registration result will appear here.</div>
+                    </div>
+
+                    <div class="panel action-panel">
+                        <h3>Update Vehicle Status</h3>
+                        <p class="action-description">Change the status of an existing vehicle.</p>
+                        <form id="status-vehicle-form" onsubmit="updateVehicleStatus(event)">
+                            <label for="status-vehicle-id">VEHICLE ID</label>
+                            <input id="status-vehicle-id" required placeholder="輸入車輛 ID">
+                            <label for="vehicle-status">NEW STATUS</label>
+                            <select id="vehicle-status" required>
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="SUSPENDED">SUSPENDED</option>
+                                <option value="REVOKED">REVOKED</option>
+                            </select>
+                            <button class="action-button" type="submit">Update Status</button>
+                        </form>
+                        <div id="status-result" class="result-box empty">Status update result will appear here.</div>
+                    </div>
+
+                    <div class="panel action-panel">
+                        <h3>Admin Vehicle Restoration</h3>
+                        <p class="action-description">Restore a revoked vehicle. Administrator authorization is required.</p>
+                        <form id="restore-vehicle-form" onsubmit="restoreVehicle(event)">
+                            <label for="restore-vehicle-id">VEHICLE ID</label>
+                            <input id="restore-vehicle-id" required placeholder="輸入車輛 ID">
+                            <label for="restore-reason">RESTORATION REASON</label>
+                            <input id="restore-reason" required placeholder="輸入恢復原因">
+                            <label for="admin-token">ADMIN API TOKEN</label>
+                            <input id="admin-token" type="password" required autocomplete="off" placeholder="輸入管理員 Token">
+                            <button class="action-button" type="submit">Restore Vehicle</button>
+                        </form>
+                        <div id="restore-result" class="result-box empty">Restoration result will appear here.</div>
+                    </div>
+                </div>
+
+            <section id="attack-simulation" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Attack Simulation</h2>
+                        <p>Simulate V2X security attacks and verify blockchain records</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="panel action-panel">
+                        <h3>Replay Attack</h3>
+                        <p class="action-description">
+                            Replay an identical signed message to test duplicate nonce detection.
+                        </p>
+                        <button class="action-button" type="button"
+                            onclick="runAttack('replay')">
+                            Launch Replay Attack
+                        </button>
+                        <div id="attack-replay-result" class="result-box empty">
+                            Replay attack result will appear here.
+                        </div>
+                    </div>
+
+                    <div class="panel action-panel">
+                        <h3>Message Tampering</h3>
+                        <p class="action-description">
+                            Modify a signed message to test digital signature verification.
+                        </p>
+                        <button class="action-button" type="button"
+                            onclick="runAttack('tampering')">
+                            Launch Tampering Attack
+                        </button>
+                        <div id="attack-tampering-result" class="result-box empty">
+                            Tampering attack result will appear here.
+                        </div>
+                    </div>
+
+                    <div class="panel action-panel">
+                        <h3>Revoked Vehicle Attack</h3>
+                        <p class="action-description">
+                            Attempt to send a message using a revoked vehicle identity.
+                        </p>
+                        <button class="action-button" type="button"
+                            onclick="runAttack('revoked')">
+                            Launch Revoked Vehicle Attack
+                        </button>
+                        <div id="attack-revoked-result" class="result-box empty">
+                            Revoked vehicle attack result will appear here.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="events" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Security Events</h2>
+                        <p>Retrieve security records from Fabric ledger</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <label for="event-vehicle-id">VEHICLE ID</label>
+                    <div class="search-row">
+                        <input id="event-vehicle-id" placeholder="輸入要查詢安全事件的車輛 ID">
+                        <button onclick="queryEvents()">Query Events</button>
+                    </div>
+                    <div id="events-result" class="result-box empty">
+                        Security event records will appear here.
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                V2X Decentralized Identity & Security Verification Architecture
+                <span>Powered by Hyperledger Fabric</span>
+            </footer>
+        </main>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>

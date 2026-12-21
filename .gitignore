@@ -1,0 +1,44 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.idea/
+
+# Local databases and runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Private keys and certificates
+wallet/
+wallets/
+msp/
+crypto-config/
+system-genesis-block/
+channel-artifacts/
+*.pem
+*.priv
+*.sk
+*.key
+*.p12
+*.pfx
+
+# Backup files
+*.bak
+*.backup
+*.before-*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/

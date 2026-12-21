@@ -1,0 +1,13 @@
+﻿{
+  "name": "v2x-gateway",
+  "version": "1.0.0",
+  "description": "Hyperledger Fabric Gateway for V2X Blockchain Security",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@hyperledger/fabric-gateway": "^1.13.0"
+  }
+}
